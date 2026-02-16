@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title><style>
+		body{
+			justify-items: center;
+		}
+		div{
+			box-shadow: 0px 0px 34px rgba(0, 0, 0, 0.2);
+			border-radius: 12px;
+			width: 400px;
+			height: 300px;
+			text-align: center;
+			margin-top: 150px;
+		}
+		input{
+			padding: 13px 40px;
+			border-radius: 12px;
+			border: 1px solid black;
+		}
+		button{
+			padding: 6px 6px;
+			text-spacing:5px;
+		}
+	</style>
+</head>
+<body><div><h1>My simple calculator</h1><br><br>
+	<input type="number" id="a" placeholder="first number"><br><br>
+	<input type="number" id="b" placeholder="second number"><br><br>
+	<button onclick="add()">+</button>
+	<button onclick="sustract()">_</button>
+	<button onclick="multiply()">*</button>
+	<button onclick="devide()">/</button><br><br>
+	Result:<span id="ab"></span>
+	<script>
+		function add() {
+                   let a=parseInt(document.getElementById('a').value);
+                   let b=parseInt(document.getElementById('b').value);
+                   let c=a+b;
+                   document.getElementById('ab').innerHTML=" "+c;
+
+		}
+			function sustract() {
+                   let a=document.getElementById('a').value;
+                   let b=document.getElementById('b').value;
+                   let c=a-b;
+                   document.getElementById('ab').innerHTML=" "+c;
+		}
+			function multiply() {
+                   let a=document.getElementById('a').value;
+                   let b=document.getElementById('b').value;
+                   let c=a*b;
+                   document.getElementById('ab').innerHTML=" "+c;
+		}
+			function devide() {
+                   let a=document.getElementById('a').value;
+                   let b=document.getElementById('b').value;
+                   let c=a/b;
+                   document.getElementById('ab').innerHTML=" "+c;
+		}
+
+	</script>
+</div>
+</body>
+</html>

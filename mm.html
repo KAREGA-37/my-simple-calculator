@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMURAGE Pro Platform</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+--accent:#fca311;
+--bg-dark:#0b0b0b;
+--bg-light:#ffffff;
+--text-dark:#fff;
+--text-light:#000;
+}
+
+body{
+margin:0;
+font-family:Segoe UI;
+transition:0.4s;
+overflow-x:hidden;
+}
+
+body.dark{background:var(--bg-dark);color:var(--text-dark);}
+body.light{background:var(--bg-light);color:var(--text-light);}
+
+/* Animated Umugongo */
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+repeating-linear-gradient(45deg,rgba(252,163,17,0.1) 0 2px,transparent 2px 30px),
+repeating-linear-gradient(-45deg,rgba(252,163,17,0.1) 0 2px,transparent 2px 30px);
+animation:move 10s linear infinite;
+z-index:-1;
+}
+
+@keyframes move{
+0%{background-position:0 0;}
+100%{background-position:100px 100px;}
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 50px;
+display:flex;
+justify-content:space-between;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(8px);
+z-index:999;
+color:white;
+}
+
+.logo{font-size:1.6rem;font-weight:bold;color:var(--accent);}
+nav a{margin-left:20px;color:white;text-decoration:none;}
+nav a:hover{color:var(--accent);}
+
+section{padding:60px 20px;text-align:center;margin-top:80px;}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:var(--accent);
+cursor:pointer;
+margin:10px;
+}
+
+/* Quiz */
+.quiz-box{
+max-width:500px;
+margin:auto;
+padding:20px;
+border-radius:20px;
+background:rgba(255,255,255,0.1);
+}
+
+.option{
+display:block;
+margin:8px 0;
+padding:8px;
+background:#eee;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* Dashboard */
+.dashboard{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.badge{
+padding:10px;
+background:var(--accent);
+border-radius:15px;
+}
+
+/* Map */
+.map div{
+display:inline-block;
+padding:10px;
+margin:5px;
+background:#ddd;
+cursor:pointer;
+border-radius:10px;
+}
+
+/* Forum */
+.forum textarea{
+width:80%;
+height:60px;
+}
+
+.video iframe{
+max-width:100%;
+border-radius:20px;
+}
+
+/* UBWAMI & IBISIGO */
+.section ol, .section ul{
+text-align:left;
+max-width:800px;
+margin:15px auto;
+line-height:1.6;
+}
+
+h2{margin-bottom:20px;}
+h3{margin-top:20px;margin-bottom:10px;}
+
+/* Theme toggle button */
+.theme-toggle{
+position:fixed;
+bottom:20px;
+right:20px;
+width:45px;
+height:45px;
+border:2px solid currentColor;
+border-radius:50%;
+display:grid;
+place-items:center;
+cursor:pointer;
+z-index:1000;
+background:rgba(0,0,0,0.4);
+color:white;
+}
+
+.theme-toggle i{font-size:1.2rem;}
+</style>
+</head>
+
+<body class="light">
+
+<!-- HEADER -->
+<header>
+<div class="logo"><i class="fa-solid fa-drum"></i> UMURAGE</div>
+<nav>
+<a href="#quiz">Quiz</a>
+<a href="#pronunciation">Pronunciation</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#articles">Articles</a>
+<a href="#video">Video</a>
+<a href="#map">Map</a>
+<a href="#ai">AI</a>
+<a href="#forum">Forum</a>
+<a href="#ubwami-news">UBWAMI</a>
+<a href="#ibisigo">IBISIGO</a>
+</nav>
+</header>
+
+<!-- THEME TOGGLE -->
+<div class="theme-toggle" onclick="toggleTheme()"><i id="themeIcon" class="fas fa-moon"></i></div>
+
+<!-- PLATFORM TITLE -->
+<section>
+<h1>🇷🇼 UMURAGE PRO PLATFORM</h1>
+<button onclick="toggleTheme()">Toggle Theme</button>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+<h2>🧠 Interactive Quiz</h2>
+<div class="quiz-box">
+<p id="question">What is "Ubumwe"?</p>
+<div class="option" onclick="checkAnswer(this,'Unity')">Unity</div>
+<div class="option" onclick="checkAnswer(this,'Food')">Food</div>
+<div class="option" onclick="checkAnswer(this,'Dance')">Dance</div>
+<p id="result"></p>
+</div>
+</section>
+
+<!-- VOICE -->
+<section id="pronunciation">
+<h2>🎧 Pronunciation</h2>
+<p onclick="speakWord('Muraho')">Click to hear: Muraho</p>
+<button onclick="startRecording()">🎤 Record Voice</button>
+<p id="voiceResult"></p>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+<h2>🏆 Progress Dashboard</h2>
+<div class="dashboard">
+<div class="badge">Points: <span id="points">0</span></div>
+<div class="badge">Level: <span id="level">Beginner</span></div>
+</div>
+</section>
+
+<!-- ARTICLES -->
+<section id="articles">
+<h2>📖 Cultural Articles</h2>
+<p><b>Intore Dance</b> – Traditional warrior dance symbolizing bravery.</p>
+<p><b>Imigongo Art</b> – Unique geometric art from Rwanda.</p>
+<p><b>Rwandan History</b> – Rich cultural evolution.</p>
+</section>
+
+<!-- VIDEO -->
+<section id="video" class="video">
+<h2>🎥 Video Learning</h2>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/2OEL4P1Rz04" allowfullscreen></iframe>
+</section>
+
+<!-- MAP -->
+<section id="map">
+<h2>🗺 Cultural Map</h2>
+<div class="map">
+<div onclick="showRegion('Kigali')">Kigali</div>
+<div onclick="showRegion('Northern')">Northern</div>
+<div onclick="showRegion('Southern')">Southern</div>
+</div>
+<p id="regionInfo"></p>
+</section>
+
+<!-- AI -->
+<section id="ai">
+<h2>🤖 AI Assistant (Demo)</h2>
+<input type="text" id="aiInput" placeholder="Ask about culture">
+<button onclick="fakeAI()">Ask</button>
+<p id="aiOutput"></p>
+</section>
+
+<!-- FORUM -->
+<section id="forum" class="forum">
+<h2>🌍 Community Forum</h2>
+<textarea id="post"></textarea><br>
+<button onclick="postMessage()">Post</button>
+<div id="posts"></div>
+</section>
+
+<!-- UBWAMI NEWS SECTION -->
+<section id="ubwami-news" class="section">
+<h2>📰 UBWAMI NEWS – History of Rwandan Kings</h2>
+
+<h3>👑 Origin of the Kingdom</h3>
+<ol>
+<li>
+<strong>Gihanga</strong><br>
+Considered the founder of Rwanda. Introduced:
+<ul>
+<li>Cattle keeping</li>
+<li>Iron smelting</li>
+<li>Governance system</li>
+</ul>
+Symbol of unity and civilization.
+</li>
+</ol>
+
+<h3>👑 Early and Classical Kings (Abami b’u Rwanda)</h3>
+<ol start="2">
+<li><strong>Ruganzu I Bwimba</strong> – Expanded early kingdom structures.</li>
+<li><strong>Cyilima I Rugwe</strong> – Strengthened leadership and military.</li>
+<li><strong>Kigeli I Mukobanya</strong> – Expanded territory.</li>
+<li><strong>Mibambwe I Sekarongoro</strong> – Improved royal authority.</li>
+</ol>
+
+<h3>👑 Expansion & Military Strength Era</h3>
+<ol start="6">
+<li><strong>Ruganzu II Ndoli</strong> – Restored Rwanda after exile. Known as a brave warrior king.</li>
+<li><strong>Kigeli II Nyamuheshera</strong> – Expanded Rwanda significantly. Strengthened cattle economy.</li>
+<li><strong>Mibambwe II Sekarongoro II</strong> – Improved military organization.</li>
+<li><strong>Yuhi IV Gahindiro</strong> – Promoted poetry and royal culture. Strengthened administration.</li>
+</ol>
+
+<h3>👑 Colonial Era Kings</h3>
+<ol start="10">
+<li><strong>Kigeli IV Rwabugiri</strong> – Expanded Rwanda to near modern borders. Introduced strong administrative reforms.</li>
+<li><strong>Yuhi V Musinga</strong> – Ruled during German and Belgian colonial rule. Later removed by Belgians.</li>
+<li><strong>Mutara III Rudahigwa</strong> – Baptized as Catholic. Promoted modernization. Died in 1959.</li>
+</ol>
+
+<p>📌 After Mutara III, the monarchy ended during political changes before independence (1962).</p>
+
+<h3>👑 Full List of Rwandan Kings</h3>
+<ol>
+<li>Gihanga – Founder (legendary)</li>
+<li>Ruganzu I Bwimba</li>
+<li>Cyilima I Rugwe</li>
+<li>Kigeli I Mukobanya</li>
+<li>Mibambwe I Sekarongoro</li>
+<li>Yuhi II Gahima</li>
+<li>Ndahiro II Cyamatare</li>
+<li>Ruganzu II Ndoli</li>
+<li>Mutara I Nsoro</li>
+<li>Kigeli II Nyamuheshera</li>
+<li>Mibambwe II Sekarongoro II</li>
+<li>Yuhi III Mazimpaka</li>
+<li>Cyilima II Rujugira</li>
+<li>Kigeli III Ndabarasa</li>
+<li>Mibambwe III Mutabazi</li>
+<li>Yuhi IV Gahindiro</li>
+<li>Mutara II Rwogera</li>
+<li>Kigeli IV Rwabugiri</li>
+<li>Yuhi V Musinga</li>
+<li>Mutara III Rudahigwa</li>
+<li>Kigeli V Ndahindurwa – Last king before monarchy ended in 1961</li>
+</ol>
+</section>
+
+<!-- IBISIGO SECTION -->
+<section id="ibisigo" class="section">
+<h2>🎭 IBISIGO – Rwandan Royal & Cultural Poetry</h2>
+
+<h3>📜 What are Ibisigo?</h3>
+<p>Ibisigo are traditional Rwandan praise poems used to:</p>
+<ul>
+<li>Honor kings</li>
+<li>Celebrate warriors</li>
+<li>Preserve history</li>
+<li>Promote bravery and culture</li>
+</ul>
+<p>Performed by royal poets called <em>Abasizi b’ibwami</em>.</p>
+
+<h3>👑 Famous Royal Ibisigo</h3>
+<ol>
+<li><strong>Ibisigo by Nyakayonga ka Musare</strong> – Praised kings and warriors. Highlighted bravery and cattle wealth.</li>
+<li><strong>Ibisigo praising Ruganzu II Ndoli</strong> – Focused on courage, restoration of Rwanda, and military victory.</li>
+<li><strong>Ibisigo of Kigeli IV Rwabugiri</strong> – Celebrated territory expansion, power, and royal authority.</li>
+</ol>
+
+<h3>🎤 Modern Rwandan Artists Who Created Cultural Poetry</h3>
+<ul>
+<li><strong>Masamba Intore</strong> – Promotes traditional royal songs and poetry.</li>
+<li><strong>Cecile Kayirebwa</strong> – Preserved traditional cultural music. Songs reflect Rwandan history and pride.</li>
+<li><strong>Jules Sentore</strong> – Modernizes traditional Rwandan poetic music.</li>
+</ul>
+</section>
+
+<script>
+let points=0;
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+document.body.classList.toggle("light");
+document.getElementById("themeIcon").className=document.body.classList.contains("dark")?"fas fa-sun":"fas fa-moon";
+}
+
+function checkAnswer(el,correct){
+if(el.innerText===correct){
+points+=10;
+document.getElementById("result").innerText="Correct!";
+}else{
+document.getElementById("result").innerText="Wrong!";
+}
+updateDashboard();
+}
+
+function updateDashboard(){
+document.getElementById("points").innerText=points;
+if(points>=30){
+document.getElementById("level").innerText="Advanced";
+}else if(points>=10){
+document.getElementById("level").innerText="Intermediate";
+}else{
+document.getElementById("level").innerText="Beginner";
+}
+}
+
+function speakWord(word){
+let speech=new SpeechSynthesisUtterance(word);
+speech.lang="rw-RW";
+speechSynthesis.speak(speech);
+}
+
+function startRecording(){
+document.getElementById("voiceResult").innerText="Recording feature requires backend comparison.";
+}
+
+function showRegion(region){
+document.getElementById("regionInfo").innerText=region+" region has unique festivals and traditions.";
+}
+
+function fakeAI(){
+let q=document.getElementById("aiInput").value;
+document.getElementById("aiOutput").innerText="AI response about: "+q+" (Connect OpenAI API for real intelligence)";
+}
+
+function postMessage(){
+let text=document.getElementById("post").value;
+document.getElementById("posts").innerHTML+="<p>"+text+"</p>";
+}
+</script>
+
+</body>
+</html>

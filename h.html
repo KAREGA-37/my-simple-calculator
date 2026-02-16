@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head><style>
+	body{
+		font-family: arial, sans-serif;
+		text-align: center;
+		padding: 40px;
+	}
+
+	/* Pie chart */
+	.pie-chart {
+		width: 250px;
+		height: 250px;
+		margin: 30px auto;
+		border-radius: 50%;
+		background: conic-gradient(
+			#3b82f6 0% 40%,
+			#22c55e 40% 70%,
+			#f97316 70% 90%,
+			#9ca3af 90% 100%
+		);
+	}
+
+	/* legend */
+	.legend {
+		max-width: 300px;
+		margin: auto;
+		text-align: left;
+	}
+
+	.legend p {
+		display: flex;
+		align-items: center;
+		margin: 8px 0;
+
+	}
+
+	.blue {background: #3b82f6;}
+	.green {background: #22c55e;}
+	.orange {background: #f97316;}
+	.gray {background: #9ca3af;}
+</style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Pie chart</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+	<h2>Market share</h2>
+
+	<div class="Pie-chart"></div>
+	<div class="legend">
+		<p><span class="box blue"></span>
+		product A - 40%</p>
+		<p><span class="box green"></span>
+		product B - 30%</p>
+		<p><span class="box orange"></span>
+		product C - 20%</p>
+		<p><span class="box gray"></span>
+		product D - 10%</p>
+	</div>
+
+</body>
+</html>

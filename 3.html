@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <style><style>
+    /* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Basic Styles for Menu */
+body {
+  font-family: Arial, sans-serif;
+}
+
+.menu {
+  background-color: #333;
+  color: white;
+  width: 100%;
+  text-align: center;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.menu-item {
+  position: relative;
+  padding: 15px 20px;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background-color: #444;
+}
+
+/* Dropdown Styles */
+.dropdown:hover > .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #444;
+  width: 200px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+.dropdown-menu li {
+  padding: 10px;
+  text-align: left;
+}
+
+.dropdown-menu li:hover {
+  background-color: lightblue;
+}
+#first-element{
+  color: yellow;
+  position: relative;
+  top: -60px;
+  
+}
+
+
+p{
+  color: white;
+}
+body{
+  background-color: black;
+}
+h2{
+  color: lightblue;
+}
+li{
+  color: white;
+}
+#third-element:hover{
+  background-color: lightblue;
+
+}
+button{
+  background-color: blue;
+}
+button:hover{
+  background-color: lightblue;
+}
+
+	/* Button */
+	.header-btn a {
+		padding: 10px 20px;
+		background-color: #3b82f6;
+		color: #fff;
+		text-decoration: none;
+		border-radius: 6px;
+		font-size: 14px;
+		transition: background-color 0.3s ease;
+	}
+
+	.header-btn a:hover {
+		background-color: #2563eb;
+	}
+  button:hover{
+	color: lightblue;
+  }
+
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hover Dropdown Menu</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="menu">
+    <ul>
+      <li id="third-element" class="menu-item">Home</li>
+      <li id="third-element" class="menu-item">About</li>
+      <li id="third-element" class="menu-item dropdown">
+        Services
+        <ul class="dropdown-menu">
+          <li>Web Development</li>
+          <li>App Development</li>
+          <li>Graphic Design</li>
+        </ul>
+      </li>
+      <li id="third-element" class="menu-item">Contact</li>
+    </ul>
+  </div>
+<h1 id="first-element">THE 
+BEST</h1>
+
+      <h2>Wellcome to our site</h2>
+      <h2>we are based on costomer satisifaction</h2>
+      <p>this company or platform has been started to ease or your work from this site you can access various and many things we hope you enjoy using our platform`s services such as content delivering, job provision ,entertainment and we provide guidance in using AI to help our costomers to avoid all effects artificial intelligence can cause we are approved and we have a four star rating so anjoy  </p>
+      <button>facebook</button>
+      <button>insitagram</button>
+      <div class="header-btn">
+				<a href="#">Get started</a>
+			</div>
+
+    
+
+</body>
+</html>
+
+</body>
+</html>

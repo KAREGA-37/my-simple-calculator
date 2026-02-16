@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head><style>
+	body{
+		font-family: arial, sans-serif;
+		padding: 40px;
+		text-align: center;
+	}
+
+	.line-graph {
+		position: relative;
+		width: 500px;
+		height: 300px;
+		margin: auto;
+		border-left: 2px solid #000;
+		border-bottom: 2px solid #000;
+	}
+
+	/* points */
+	.point {
+		width: 12px;
+		height: 12px;
+		background-color: #3b82f6;
+		border-radius: 50%;
+		position: absolute;
+		left: calc(var(--i) * 20%);
+
+
+	}
+
+	/* Manual holizontal spacing */
+	.line-graph .point:nth-child(1)
+	{ left: 10px; }
+	.line-graph .point:nth-child(2)
+	{ left: 30px; }
+	.line-graph .point:nth-child(3)
+	{ left: 50px; }
+	.line-graph .point:nth-child(4)
+	{ left: 70px; }
+	.line-graph .point:nth-child(5)
+	{ left: 90px; }
+
+	/* Optional: Connect points with line using pseudo-elements */
+	.line-graph .point::after {
+		content: '';
+		position: absolute;
+		width: 100%;
+		height: 2px;
+		background: #3b82f6;
+		top: 50%;
+		transform: translate(50%);
+		rotate: 0deg;
+		transform-origin: left center;
+	}
+</style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Line Graph</title>
+</head>
+<body>
+
+	<h2>Monthly sales (Line Graph)</h2>
+
+	<div class="line-graph">
+		<div class="point" style="bottom: 30%;"></div>
+		<div class="point" style="bottom: 50%;"></div>
+		<div class="point" style="bottom: 80%;"></div>
+		<div class="point" style="bottom: 40%;"></div>
+		<div class="point" style="bottom: 60%;"></div></div>
+
+
+
+
+</body>
+</html>

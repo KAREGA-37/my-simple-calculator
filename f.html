@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head><style>
+	body{
+		font-family: arial, sans-serif;
+		padding: 40px;
+	}
+	h2{
+		text-align: center;
+		margin-bottom: 30px;
+	}
+
+	/* chart container */
+	.chart {
+		display: flex ;
+		justify-content: space-around ;
+		align-items: flex-end;
+		height: 300px;
+		border-left: 2px solid #000;
+		border-bottom: 2px solid #000;
+		padding: 20px;		
+	}
+
+	/* Bars */
+	.bar{
+		width: 50px;
+		height: var(--value);
+		background-color: #3b82f6;
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
+		border-radius: 6px 6px 0 0;
+		position: relative;
+	}
+
+	/* Labels */
+	.bar span {
+		position: absolute;
+		bottom: -25px;
+		font-size: 14px;
+
+	}
+	
+</style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Bar chart</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+	<h2>Monthly sales</h2>
+
+	<div class="chart">
+		<div class="bar" style="--value:70%">
+			<span>Jan</span>
+		</div>
+		<div class="bar" style="--value:50%">
+			<span>Feb</span>
+		</div>
+		<div class="bar" style="--value:90%">
+			<span>Mar</span>
+		</div>
+		<div class="bar" style="--value:40%">
+			<span>Apr</span>
+		</div>
+		<div class="bar" style="--value:60%">
+			<span>May</span>
+		</div>
+	</div>
+
+</body>
+</html>

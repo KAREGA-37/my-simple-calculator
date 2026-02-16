@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head><style>
+	#first-element{
+	position: relative;
+	left: 30px;
+	top: 100px;
+	width: 300px;
+	height: 500px;
+	background-color: yellow;
+	border: solid 3px green;
+	font-size: 24px;
+	text-align: center;
+
+}
+#second-element{
+	background-color: green;
+	width: 300px;
+	height: 500px;
+	position: relative;
+	left: 800px;
+	top: -400px;
+	border: solid 3px yellow;
+	text-align: center;
+	font-size: 24px;
+}
+#third-element{
+	background-color: black;
+	color: white;
+	width: 300px;
+	height: 500px;
+	position: relative;
+	left: 400px;
+	top: -908px;
+	border: solid 3px yellow;
+	text-align: center;
+	font-size: 24px;
+
+}
+canvas{
+	background-color: deeppink;
+	color: green;
+}
+</style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+</head>
+<body bgcolor="chocolate"><div id="first-element"><p>this is the way we roll</p></div>
+	<div id="second-element"><p>Answer the best of you</div>
+		<div id="third-element">this is who we are</div>
+		  <canvas id="dinoCanvas" width="800" height="200"></canvas>
+  <script>
+    const canvas = document.getElementById('dinoCanvas');
+    const ctx = canvas.getContext('2d');
+
+  beginPath();
+  ctx.fillText("the one and the only best Answer",800,200);
+  closePath();
+
+</body>
+</html>
